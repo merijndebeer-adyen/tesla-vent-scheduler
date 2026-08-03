@@ -24,6 +24,9 @@ and POSTs the command to the local proxy.
   The script reads the car's own location and passes that, satisfying the check.
   This needs the `vehicle_location` scope; otherwise set `TESLA_CLOSE_LATLON`.
 
+<img width="1011" height="462" alt="image" src="https://github.com/user-attachments/assets/182c75cc-4d85-4d8e-8c6a-547b0bc366b6" />
+<img width="890" height="459" alt="image" src="https://github.com/user-attachments/assets/13872340-16dd-4592-86b2-d756f086c2f4" />
+
 ## Files
 
 | File | Purpose |
