@@ -1,0 +1,24 @@
+[Unit]
+Description=Tesla Vehicle Command signing proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tesla
+EnvironmentFile=/opt/tesla/tesla.env
+# TESLA_KEY_NAME / keyring are read from the environment / keyring.
+# -key-file is the virtual-key (command auth) private key.
+# -tls-key/-cert are the proxy's own self-signed HTTPS cert.
+ExecStart=/usr/local/bin/tesla-http-proxy \
+    -tls-key /opt/tesla/tls-key.pem \
+    -cert /opt/tesla/tls-cert.pem \
+    -key-file /opt/tesla/fleet-private-key.pem \
+    -host localhost \
+    -port 4443 \
+    -verbose
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

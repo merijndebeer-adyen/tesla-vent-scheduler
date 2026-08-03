@@ -1,0 +1,12 @@
+# Secrets & runtime state — never commit these
+tesla.env
+token.json
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# macOS
+.DS_Store

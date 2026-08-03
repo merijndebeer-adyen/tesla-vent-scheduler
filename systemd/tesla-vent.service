@@ -1,0 +1,10 @@
+[Unit]
+Description=Tesla vent windows
+After=tesla-http-proxy.service
+Requires=tesla-http-proxy.service
+
+[Service]
+Type=oneshot
+User=tesla
+EnvironmentFile=/opt/tesla/tesla.env
+ExecStart=/opt/tesla/venv/bin/python /opt/tesla/tesla_windows.py vent

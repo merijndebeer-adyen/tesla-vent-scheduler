@@ -1,0 +1,11 @@
+[Unit]
+Description=Vent Tesla windows daily at 09:00 Europe/Amsterdam
+
+[Timer]
+# Timezone is specified inline so DST is handled automatically
+# (requires systemd v240+, present on Amazon Linux 2023 / Ubuntu 20.04+).
+OnCalendar=*-*-* 09:00:00 Europe/Amsterdam
+Persistent=true
+
+[Install]
+WantedBy=timers.target
