@@ -119,16 +119,16 @@ cp fleet-public-key.pem site/.well-known/appspecific/com.tesla.3p.public-key.pem
 cd site && zip -r ../site.zip .well-known && cd ..   # keep the dotfolder
 ```
 Cloudflare dashboard → Workers & Pages → Create → **Pages** → Upload assets →
-upload `site.zip` → deploy. You get e.g. `merijnd-tesla.pages.dev`. Use that as
+upload `site.zip` → deploy. You get e.g. `mydomaind-tesla.pages.dev`. Use that as
 your domain everywhere below.
 
 **Option B — AWS S3 + CloudFront (AWS-native, own domain via subdomain).**
 CloudFront is accepted by Tesla. Because your DNS is external, use a **subdomain**
-(apex can't be a CNAME) e.g. `tesla.merijndebeer.tech`:
+(apex can't be a CNAME) e.g. `tesla.mydomain`:
 - Private S3 bucket with the key at the `.well-known/...` path.
 - ACM cert in **us-east-1** for the subdomain (DNS-validated).
 - CloudFront distribution: S3 origin + OAC, alternate domain = the subdomain, ACM cert.
-- At your DNS provider: `tesla.merijndebeer.tech CNAME <dist>.cloudfront.net`.
+- At your DNS provider: `tesla.mydomain CNAME <dist>.cloudfront.net`.
 
 **Option C — self-hosted origin (own apex domain).**
 nginx/Apache on a server with a **Let's Encrypt** cert, DNS pointed straight at
@@ -163,7 +163,7 @@ PARTNER_TOKEN=$(curl -s --request POST \
 curl -X POST \
   -H "Authorization: Bearer $PARTNER_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"domain":"tesla.merijndebeertech.workers.dev"}' \
+  -d '{"domain":"tesla.mydomain.workers.dev"}' \
   https://fleet-api.prd.eu.vn.cloud.tesla.com/api/1/partner_accounts
 ```
 
@@ -187,7 +187,7 @@ curl -s -H "Authorization: Bearer $PARTNER_TOKEN" \
 On the phone paired to the vehicle, open:
 
 ```
-https://tesla.com/_ak/tesla.merijndebeertech.workers.dev
+https://tesla.com/_ak/tesla.mydomain.workers.dev
 ```
 
 Tap through in the Tesla app to add the key. **Sit in / be near the car** when
